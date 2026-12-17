@@ -3,7 +3,7 @@
 import { PIX } from './pix.js';
 
 // Repositório no GitHub ("conta/repositório") de onde se baixa a versão mais nova dos apps.
-const REPO = 'neuroraintegrativa-debug/sintonia';
+const REPO = 'neurointegrativa/sintonia';
 
 const MUDO = new URLSearchParams(location.search).has('mudo');
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

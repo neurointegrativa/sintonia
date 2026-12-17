@@ -6,10 +6,10 @@ Batidas binaurais para relaxar, dormir, meditar e focar, com timer e som de fund
 
 ## Usar
 
-- **No navegador, em qualquer celular ou computador:** https://neuroraintegrativa-debug.github.io/sintonia/
+- **No navegador, em qualquer celular ou computador:** https://neurointegrativa.github.io/sintonia/
   No iPhone, deixe a tela acesa enquanto toca, porque com ela apagada o iPhone pausa o som da página.
-- **Android 8 ou mais novo:** baixe o [Sintonia.apk](https://github.com/neuroraintegrativa-debug/sintonia/releases/latest/download/Sintonia.apk), abra o arquivo e, se o celular pedir, permita instalar apps desconhecidos. No app, o som continua com a tela apagada.
-- **Ubuntu ou Debian:** baixe o [sintonia_amd64.deb](https://github.com/neuroraintegrativa-debug/sintonia/releases/latest/download/sintonia_amd64.deb) e instale com `sudo apt install ./sintonia_amd64.deb`.
+- **Android 8 ou mais novo:** baixe o [Sintonia.apk](https://github.com/neurointegrativa/sintonia/releases/latest/download/Sintonia.apk), abra o arquivo e, se o celular pedir, permita instalar apps desconhecidos. No app, o som continua com a tela apagada.
+- **Ubuntu ou Debian:** baixe o [sintonia_amd64.deb](https://github.com/neurointegrativa/sintonia/releases/latest/download/sintonia_amd64.deb) e instale com `sudo apt install ./sintonia_amd64.deb`.
 
 Use fones: sem eles não há batida binaural.
 
@@ -46,4 +46,4 @@ O Sintonia é criado e mantido por Douglas Freitas. Se ele te faz bem, um Pix de
 
 ---
 
-Este repositório guarda o site (a versão para o navegador) e, nas [versões](https://github.com/neuroraintegrativa-debug/sintonia/releases), os instaladores para Android e Ubuntu.
+Este repositório guarda o site (a versão para o navegador) e, nas [versões](https://github.com/neurointegrativa/sintonia/releases), os instaladores para Android e Ubuntu.
