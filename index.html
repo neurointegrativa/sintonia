@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sintonia · batidas binaurais</title>
+  <meta name="description" content="Batidas binaurais para relaxar, dormir, meditar e focar, com timer e som de fundo. Grátis, sem anúncios e sem cadastro. Use fones.">
+  <meta name="theme-color" content="#0C0D12">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sintonia · batidas binaurais">
+  <meta property="og:description" content="Para relaxar, dormir, meditar e focar. Grátis, sem anúncios e sem cadastro. Use fones.">
+  <meta property="og:url" content="https://neuroraintegrativa-debug.github.io/sintonia/">
+  <meta property="og:image" content="https://neuroraintegrativa-debug.github.io/sintonia/previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <h1>Sintonia</h1>
+        <p>batidas binaurais</p>
+      </div>
+      <span class="chip" id="aviso" role="status"><i data-icone="headphones"></i><span id="aviso-texto">Use fones</span></span>
+      <button class="icon-btn apoiar" type="button" data-abre="apoiar" aria-label="Apoiar"><i data-icone="heart"></i></button>
+      <button class="icon-btn" type="button" data-abre="ajuda" aria-label="Como funciona"><i data-icone="info"></i></button>
+    </header>
+
+    <nav class="tabs" id="camadas" role="tablist" aria-label="Camadas"></nav>
+
+    <main class="faixas">
+      <div id="listas"></div>
+      <button class="extra" id="baixar-card" type="button" data-abre="baixar" hidden>
+        <span class="extra-texto">
+          <span class="extra-titulo">Baixar o app</span>
+          <span class="extra-desc">Android e Ubuntu. Funciona sem internet e, no celular, com a tela apagada.</span>
+        </span>
+        <i data-icone="download"></i>
+      </button>
+      <div class="extra nota" id="iphone-card" hidden>
+        <span class="extra-texto">
+          <span class="extra-titulo">No iPhone, deixe a tela acesa</span>
+          <span class="extra-desc" id="iphone-texto"></span>
+        </span>
+      </div>
+    </main>
+
+    <section class="player" aria-label="Tocando agora">
+      <canvas id="ondas" aria-hidden="true"></canvas>
+      <div class="agora">
+        <div class="agora-texto">
+          <div class="agora-titulo" id="titulo"></div>
+          <div class="agora-sub" id="subtitulo"></div>
+        </div>
+        <div class="contagem" id="contagem" aria-label="Tempo restante"></div>
+        <div class="play-wrap">
+          <span class="halo"></span>
+          <button class="play" id="play" type="button" aria-label="Tocar"></button>
+        </div>
+      </div>
+      <div class="pills">
+        <button class="pill" type="button" data-abre="timer"><i data-icone="timer"></i><span id="pill-timer"></span></button>
+        <button class="pill" type="button" data-abre="fundo"><i data-icone="waves"></i><span id="pill-fundo"></span></button>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="sheet" id="timer" aria-labelledby="timer-titulo">
+    <div class="sheet-corpo">
+      <div class="alca"></div>
+      <h2 id="timer-titulo">Desligar em</h2>
+      <p class="sheet-sub">O som diminui devagar no último minuto.</p>
+      <div class="grade c3" id="timer-opcoes" role="radiogroup" aria-labelledby="timer-titulo"></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="fundo" aria-labelledby="fundo-titulo">
+    <div class="sheet-corpo">
+      <div class="alca"></div>
+      <h2 id="fundo-titulo">Som de fundo</h2>
+      <p class="sheet-sub">Toca por baixo do tom binaural.</p>
+      <div class="grade c2" id="fundo-opcoes" role="radiogroup" aria-labelledby="fundo-titulo"></div>
+      <label class="volume-rotulo" for="volume" id="volume-rotulo">Volume do fundo</label>
+      <input type="range" id="volume" min="0" max="1" step="0.01">
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="ajuda" aria-labelledby="ajuda-titulo">
+    <div class="sheet-corpo">
+      <div class="alca"></div>
+      <h2 id="ajuda-titulo">Como funciona</h2>
+      <p class="sheet-sub">Cada ouvido recebe uma frequência um pouco diferente, por exemplo 200 Hz em um e 210 Hz no outro. O cérebro percebe a diferença, 10 Hz, como uma batida lenta. Por isso precisa de fones.</p>
+      <ul class="bandas">
+        <li style="--c: 142 162 255"><b>Delta</b><span>0,5–4 Hz</span><span>sono profundo</span></li>
+        <li style="--c: 194 165 255"><b>Theta</b><span>4–8 Hz</span><span>meditação, sonolência</span></li>
+        <li style="--c: 111 214 192"><b>Alpha</b><span>8–13 Hz</span><span>relaxamento acordado</span></li>
+        <li style="--c: 255 194 122"><b>Beta</b><span>13–30 Hz</span><span>foco e alerta</span></li>
+        <li style="--c: 255 194 122"><b>Gamma</b><span>30 Hz ou mais</span><span>atenção intensa</span></li>
+      </ul>
+      <ul class="dicas">
+        <li>Volume baixo e confortável. Mais alto não funciona melhor.</li>
+        <li>Não use dirigindo ou operando máquinas.</li>
+        <li>Se você tem epilepsia, fale com seu médico antes.</li>
+      </ul>
+      <button class="link" type="button" data-abre="baixar"><i data-icone="download"></i>Baixar o app para Android ou Ubuntu</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="apoiar" aria-labelledby="apoiar-titulo">
+    <div class="sheet-corpo">
+      <div class="alca"></div>
+      <h2 id="apoiar-titulo">Apoie o Sintonia</h2>
+      <p class="autor">Criado e mantido por <span id="pix-autor"></span></p>
+      <p class="sheet-sub">O app é gratuito, sem anúncios e não coleta nada. Se ele te faz bem, um Pix de qualquer valor ajuda a manter este e a criar novos projetos.</p>
+      <div class="pix">
+        <div class="qr" id="qr"></div>
+        <span class="pix-rotulo">Chave Pix</span>
+        <span class="pix-chave" id="pix-chave"></span>
+        <button class="botao" id="copiar" type="button"><i data-icone="copy"></i><span>Copiar Pix copia e cola</span></button>
+        <input class="pix-codigo" id="pix-codigo" type="text" readonly hidden aria-label="Pix copia e cola">
+      </div>
+      <p class="nota-pe">No celular, toque em copiar e cole no app do banco, em Pix copia e cola. No computador, aponte a câmera do celular para o QR.</p>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="baixar" aria-labelledby="baixar-titulo">
+    <div class="sheet-corpo">
+      <div class="alca"></div>
+      <h2 id="baixar-titulo">Baixar o app</h2>
+      <p class="sheet-sub">De graça, sem anúncios e sem cadastro. O som é gerado no aparelho, então funciona sem internet.</p>
+      <div class="baixar">
+        <a class="botao" data-baixar="apk" download><i data-icone="download"></i><span>Android · 1 MB</span></a>
+        <p>Abra o arquivo baixado e, se o celular pedir, permita instalar apps desconhecidos. No celular, o som continua com a tela apagada e pausa pela notificação ou pelo fone.</p>
+        <a class="botao secundario" data-baixar="deb" download><i data-icone="download"></i><span>Ubuntu · 56 MB</span></a>
+        <p>Instale pelo terminal, na pasta do download: <code>sudo apt install ./sintonia_amd64.deb</code></p>
+        <p>No iPhone, use esta página no Safari, com a tela acesa.</p>
+      </div>
+      <h3>Privacidade</h3>
+      <p class="sheet-sub">Os apps e este site não coletam nada: não há cadastro, anúncio nem rastreamento. As suas escolhas (faixa, timer e fundo) ficam guardadas só no seu aparelho.</p>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">O Sintonia gera o som na hora e precisa do JavaScript ligado.</p></noscript>
+</body>
+</html>
