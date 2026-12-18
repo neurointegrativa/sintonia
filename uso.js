@@ -4,7 +4,7 @@
 // Os envios vão para o GoatCounter, que conta sem guardar IP. Também decide quando lembrar de doar.
 
 // Código do painel no GoatCounter: o "xxx" de https://xxx.goatcounter.com. Vazio = não envia nada.
-const GOAT = '';
+const GOAT = 'sintoniaapp';
 
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const MUDO = new URLSearchParams(location.search).has('mudo');
