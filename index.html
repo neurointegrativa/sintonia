@@ -19,6 +19,9 @@
   <link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icone-180.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sintonia">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -38,13 +41,19 @@
 
     <main class="faixas">
       <div id="listas"></div>
-      <button class="extra" id="baixar-card" type="button" data-abre="baixar" hidden>
+      <button class="extra" id="instalar-card" type="button" hidden>
         <span class="extra-texto">
-          <span class="extra-titulo">Baixar o app</span>
-          <span class="extra-desc">Android e Ubuntu. Funciona sem internet e, no celular, com a tela apagada.</span>
+          <span class="extra-titulo">Instalar o Sintonia</span>
+          <span class="extra-desc">Fica com ícone na tela, abre como app e funciona sem internet.</span>
         </span>
         <i data-icone="download"></i>
       </button>
+      <div class="extra" id="dica-card" hidden>
+        <span class="extra-texto">
+          <span class="extra-titulo" id="dica-titulo"></span>
+          <span class="extra-desc" id="dica-texto"></span>
+        </span>
+      </div>
       <div class="extra nota" id="iphone-card" hidden>
         <span class="extra-texto">
           <span class="extra-titulo">No iPhone, deixe a tela acesa</span>
@@ -110,6 +119,9 @@
         <li>Não use dirigindo ou operando máquinas.</li>
         <li>Se você tem epilepsia, fale com seu médico antes.</li>
       </ul>
+      <h3>Privacidade</h3>
+      <p class="sheet-sub">Sem cadastro, sem anúncio e sem cookie. O site conta quantas vezes é aberto, quanto tempo se ouve e em quantos dias da semana, sem saber quem você é: o que liga um dia ao outro é calculado no seu aparelho, e só o resultado é enviado. Suas escolhas ficam só aqui.</p>
+      <label class="chave"><input type="checkbox" id="contar"><span>Contar meu uso, sem me identificar</span></label>
       <button class="link" type="button" data-abre="baixar"><i data-icone="download"></i>Baixar o app para Android ou Ubuntu</button>
     </div>
   </dialog>
@@ -119,7 +131,7 @@
       <div class="alca"></div>
       <h2 id="apoiar-titulo">Apoie o Sintonia</h2>
       <p class="autor">Criado e mantido por <span id="pix-autor"></span></p>
-      <p class="sheet-sub">O app é gratuito, sem anúncios e não coleta nada. Se ele te faz bem, um Pix de qualquer valor ajuda a manter este e a criar novos projetos.</p>
+      <p class="sheet-sub">O Sintonia é gratuito, sem anúncios e sem cadastro. Se ele te faz bem, um Pix de qualquer valor ajuda a manter este e a criar novos projetos.</p>
       <div class="pix">
         <div class="qr" id="qr"></div>
         <span class="pix-rotulo">Chave Pix</span>
@@ -144,7 +156,20 @@
         <p>No iPhone, use esta página no Safari, com a tela acesa.</p>
       </div>
       <h3>Privacidade</h3>
-      <p class="sheet-sub">Os apps e este site não coletam nada: não há cadastro, anúncio nem rastreamento. As suas escolhas (faixa, timer e fundo) ficam guardadas só no seu aparelho.</p>
+      <p class="sheet-sub">Os apps não coletam nada: não há cadastro, anúncio nem rastreamento. As suas escolhas (faixa, timer e fundo) ficam guardadas só no seu aparelho.</p>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="lembrete" aria-labelledby="lembrete-titulo">
+    <div class="sheet-corpo">
+      <div class="alca"></div>
+      <h2 id="lembrete-titulo">Que bom ter você por aqui</h2>
+      <p class="sheet-sub" id="lembrete-texto"></p>
+      <div class="lembrete-botoes">
+        <button class="botao" id="lembrete-apoiar" type="button" data-abre="apoiar"><i data-icone="heart"></i><span>Apoiar com Pix</span></button>
+        <button class="botao secundario" id="lembrete-apoiei" type="button"><span>Já apoiei</span></button>
+        <button class="link" id="lembrete-depois" type="button">Agora não</button>
+      </div>
     </div>
   </dialog>
 

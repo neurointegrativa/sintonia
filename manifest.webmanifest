@@ -1,11 +1,12 @@
 {
+  "id": "./",
   "name": "Sintonia",
   "short_name": "Sintonia",
   "description": "Batidas binaurais para relaxar, dormir, meditar e focar",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#0C0D12",
   "theme_color": "#0C0D12",
   "icons": [

@@ -912,3 +912,29 @@ code {
     animation: none;
   }
 }
+
+.chave {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  cursor: pointer;
+}
+.chave input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.lembrete-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lembrete-botoes .link {
+  margin-top: 16px;
+  color: var(--text-dim);
+}

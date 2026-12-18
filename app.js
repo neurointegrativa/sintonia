@@ -1,11 +1,14 @@
 // Sintonia no navegador: a mesma tela dos apps (app/.../ui e desktop/.../ui), com o som gerado
 // por engine.js num AudioWorklet. Abrir com ?mudo testa tudo sem som (o motor roda e a saída fica zerada).
 import { PIX } from './pix.js';
+import * as uso from './uso.js';
 
 // Repositório no GitHub ("conta/repositório") de onde se baixa a versão mais nova dos apps.
 const REPO = 'neurointegrativa/sintonia';
 
 const MUDO = new URLSearchParams(location.search).has('mudo');
+// Navegador de dentro do Instagram ou do Facebook: toca, mas não instala.
+const IN_APP = /Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const SUPPORTED = window.isSecureContext && 'AudioWorkletNode' in window;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -190,6 +193,7 @@ function startAudio() {
       awaitingPlay = false;
       releaseWakeLock();
       set({ isPlaying: false, liveBeatHz: null });
+      uso.stopped();
     });
   }
   if (ctx.state !== 'running') {
@@ -221,6 +225,7 @@ function onEngine(m) {
       set({ isPlaying: false, remainingMs: m.remainingMs, liveBeatHz: null });
       releaseWakeLock();
       ctx.suspend().catch(() => {}); // libera a saída de som até o próximo toque
+      listened();
       break;
   }
 }
@@ -235,6 +240,7 @@ function play(track) {
   send({ type: 'play', state: { tone: currentTrack().tone, noise, noiseLevel, timerMinutes, remainingMs } });
   set({ isPlaying: true });
   holdWakeLock();
+  uso.started(state.trackId, currentTrack().category.toLowerCase());
 }
 
 function pause() {
@@ -242,6 +248,17 @@ function pause() {
   send({ type: 'pause' });
   set({ isPlaying: false, liveBeatHz: null });
   releaseWakeLock();
+  listened();
+}
+
+/** Fim de uma sessão de escuta: conta o tempo e, para quem usa sempre, lembra de apoiar. */
+function listened() {
+  if (!uso.stopped() || sheets.some(isOpen)) return;
+  const h = uso.hoursListened();
+  $('#lembrete-texto').textContent =
+    `Você já ouviu ${h} horas com o Sintonia. Ele é gratuito, sem anúncios, e se mantém com o apoio de quem usa. Se ele te faz bem, um Pix de qualquer valor ajuda a manter este e a criar novos projetos.`;
+  openSheet('lembrete');
+  uso.reminded();
 }
 
 const toggle = () => (state.isPlaying ? pause() : play());
@@ -282,6 +299,7 @@ function checkInterrupted() {
   awaitingPlay = false;
   set({ isPlaying: false, liveBeatHz: null });
   releaseWakeLock();
+  listened();
 }
 
 // No iPhone, a tela não apaga sozinha enquanto toca.
@@ -350,6 +368,46 @@ for (const a of $$('[data-baixar]')) {
   a.href = `https://github.com/${REPO}/releases/latest/download/${file}`;
 }
 
+// Instalar como app: no Android e no computador o navegador oferece o botão; no iPhone, só pelo
+// menu Compartilhar; dentro do Instagram, não dá, e a dica é abrir no navegador.
+let installPrompt = null;
+
+function showTip(title, text) {
+  $('#dica-titulo').textContent = title;
+  $('#dica-texto').textContent = text;
+  $('#dica-card').hidden = false;
+}
+
+if (uso.installed()) {
+  // Já abriu pelo ícone.
+} else if (IN_APP) {
+  showTip(
+    'Abra no navegador',
+    'Toque nos três pontinhos no canto da tela e em abrir no navegador. Lá dá para instalar o Sintonia na tela do celular.',
+  );
+} else if (IOS) {
+  showTip('Instalar no iPhone', 'No Safari, toque em Compartilhar (o quadrado com a seta, que pode estar no menu ⋯) e em "Adicionar à Tela de Início".');
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  $('#instalar-card').hidden = false;
+});
+
+$('#instalar-card').addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  const { outcome } = await installPrompt.userChoice;
+  if (outcome === 'accepted') $('#instalar-card').hidden = true;
+  installPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  $('#instalar-card').hidden = true;
+  uso.mark('instalou');
+});
+
 if (IOS) {
   let text = 'Com a tela apagada ou o Safari em segundo plano, o iPhone pausa o som.';
   text += 'wakeLock' in navigator
@@ -358,8 +416,6 @@ if (IOS) {
   if (!('audioSession' in navigator)) text += ' Se não ouvir nada, tire o iPhone do modo silencioso.';
   $('#iphone-texto').textContent = text;
   $('#iphone-card').hidden = false;
-} else {
-  $('#baixar-card').hidden = false;
 }
 
 /** QR do Pix módulo a módulo, em tamanho inteiro de pixel para ficar nítido. */
@@ -576,7 +632,28 @@ document.addEventListener('click', (e) => {
   const button = e.target.closest('button');
   if (button && e.detail > 0) button.blur();
   const opener = e.target.closest('[data-abre]');
-  if (opener) openSheet(opener.dataset.abre);
+  if (!opener) return;
+  openSheet(opener.dataset.abre);
+  if (opener.dataset.abre === 'apoiar') uso.mark('doacao/abriu-pix');
+});
+
+$('#lembrete-apoiar').addEventListener('click', () => uso.mark('doacao/pix-pelo-lembrete'));
+$('#lembrete-apoiei').addEventListener('click', () => {
+  uso.supported();
+  closeSheet($('#lembrete'));
+});
+$('#lembrete-depois').addEventListener('click', () => {
+  uso.mark('doacao/agora-nao');
+  closeSheet($('#lembrete'));
+});
+
+const countBox = $('#contar');
+countBox.checked = uso.counting();
+countBox.addEventListener('change', () => uso.setCounting(countBox.checked));
+
+// Fechou a página com o som tocando: conta o tempo ouvido mesmo assim.
+window.addEventListener('pagehide', () => {
+  if (state.isPlaying) uso.stopped();
 });
 
 tabs.addEventListener('click', (e) => {
@@ -668,9 +745,13 @@ ui.copy.addEventListener('click', async () => {
     return;
   }
   showCopy(true);
+  uso.mark('doacao/copiou-pix');
   clearTimeout(copiedTimeout);
   copiedTimeout = setTimeout(() => showCopy(false), 2000);
 });
 
 showCopy(false);
 render();
+uso.opened();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
